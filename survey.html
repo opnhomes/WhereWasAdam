@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After The Gap: a short survey — Where Was Adam?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wwa.css?v=20261121b">
+<style>
+  .survey-wrap{background:var(--cream);color:var(--ink);padding:56px 0 80px}
+  .survey-wrap .wrap{max-width:720px}
+  .survey-intro{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.5;margin:0 0 10px;font-weight:600}
+  .survey-intro-sub{font-size:1rem;line-height:1.65;opacity:.85;margin:0 0 8px}
+  .part{margin-top:48px}
+  .part h2{font-family:'Fraunces',serif;font-size:1.6rem;margin:0 0 6px;color:var(--charcoal)}
+  .part .rule{height:3px;width:56px;background:var(--gold);margin:10px 0 24px}
+  .q{background:#fbf6ea;border:1px solid var(--cream-2);border-left:4px solid var(--rust);padding:20px 22px;margin:0 0 18px;border-radius:2px}
+  .q legend,.q .qt{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;line-height:1.4;padding:0;margin:0 0 4px;display:block}
+  .q .hint{font-size:.82rem;opacity:.7;margin:0 0 10px;display:block}
+  .q fieldset{border:0;margin:0;padding:0;min-width:0}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;cursor:pointer;font-size:.98rem;line-height:1.4;border-radius:3px}
+  .opt:hover{background:rgba(185,85,47,.07)}
+  .opt input{margin-top:3px;accent-color:var(--rust);width:18px;height:18px;flex:none}
+  .opt.disabled{opacity:.4;cursor:not-allowed}
+  .sub{margin-top:12px;padding-top:10px;border-top:1px dashed var(--cream-2)}
+  .sub .qt{font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cdbf9f;background:#fff;color:var(--ink);border-radius:2px;box-sizing:border-box}
+  textarea{min-height:110px;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--rust);outline-offset:1px;border-color:var(--rust)}
+  .other-text{margin:2px 0 6px 28px;width:calc(100% - 28px);display:none}
+  .other-text.show{display:block}
+  .submit-row{margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .submit-row .btn.rust{background:var(--rust);border-color:var(--rust);color:#fff;cursor:pointer}
+  .submit-row .btn.rust:hover{background:var(--rust-dark);border-color:var(--rust-dark)}
+  .submit-row .btn[disabled]{opacity:.6;cursor:wait}
+  .status{font-size:.92rem}
+  .status.err{color:#a1260f;font-weight:600}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .thanks{display:none;text-align:center;padding:48px 8px}
+  .thanks h2{font-family:'Fraunces',serif;font-size:2rem;margin:0 0 12px}
+  .thanks p{font-size:1.1rem;line-height:1.6}
+  .thanks .amen{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;margin-top:22px;color:var(--rust-dark)}
+  #progress-bar{position:sticky;top:0;height:4px;background:var(--cream-2);z-index:20}
+  #progress-bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .25s}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">Where Was Adam</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var l=document.querySelector('.nav-links');var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false')"><span></span></button>
+  <ul class="nav-links"><li><a href="series.html">The Series</a></li><li><a href="mary-magdalene.html">Apostolate</a></li><li><a href="resources.html">Resources</a></li><li><a href="join.html">Subscribe</a></li></ul>
+</nav>
+<header class="page-hero">
+  <div class="eyebrow">After The Gap</div>
+  <h1>Where do we go from here?</h1>
+  <p class="lead">Eight weeks. Now we want to hear from you.</p>
+</header>
+<div id="progress-bar"><i id="pbar"></i></div>
+<main class="survey-wrap">
+  <div class="wrap">
+    <div id="formArea">
+      <p class="survey-intro">Thank you for staying with us after the retreat.</p>
+      <p class="survey-intro-sub">The Gap was meant to carry what you received there into everyday life, and we plan to offer a retreat and a follow-up series again and again. This takes about 5 minutes. Your answers are anonymous unless you choose to add your name at the end, and they will shape the next retreat and what follows it. Be honest; it helps more than being polite.</p>
+
+      <form id="survey" novalidate autocomplete="off">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="questions"></div>
+        <div class="submit-row">
+          <button type="submit" class="btn rust" id="send">Send my answers</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="thanks" id="thanks">
+      <h2>Thank you.</h2>
+      <p>We read every response. What you shared will shape the next retreat and the follow-up that goes with it.</p>
+      <p class="amen">Here I am.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="mark">Where Was Adam</div>
+    <p>&copy; 2026 Where Was Adam &nbsp;&middot;&nbsp; <a href="series.html">The Series</a> &nbsp;&middot;&nbsp; <a href="mary-magdalene.html">Apostolate</a> &nbsp;&middot;&nbsp; <a href="resources.html">Resources</a> &nbsp;&middot;&nbsp; <a href="join.html">Subscribe</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SUPABASE_URL = 'https://dcngbjnvbisslyuhyevz.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_fdZ8xU4-bkDSol1zDzLjpA_ZpzTtbuT';
+  var SURVEY_ID = 'the-gap-followup-2026-12';
+
+  // type: one = pick one, many = pick any (max = limit), text = open answer
+  var PARTS = [
+    { title: 'Part 1: Looking back at the 8 weeks', qs: [
+      { id:'q1',  n:1,  t:'Did the weekly reflections help you keep what you received at the retreat?', type:'one', o:['A lot','Somewhat','A little','Not really'] },
+      { id:'q2',  n:2,  t:'How many of the weekly reflections did you read?', type:'one', o:['None','1\u20132','3\u20135','6\u20137','All 8'] },
+      { id:'q3',  n:3,  t:'How did you usually read them?', type:'one', o:['Email on my phone','Email on a computer','On the website','Printed','Other'], other:'Other' },
+      { id:'q4',  n:4,  t:'How much time did you give each one?', type:'one', o:['Under 5 min','5\u201310 min','10\u201320 min','More than 20 min'] },
+      { id:'q5',  n:5,  t:'Which weeks hit you hardest?', hint:'Pick up to three.', type:'many', max:3, o:['Identity','Interior Life','Marriage','Fatherhood','Parish & Faith','Friendship','Gratitude (Bonus Week)','Workplace','Where Are You?'] },
+      { id:'q6',  n:6,  t:'Did you act on any of the weekly challenges?', type:'one', o:['Many of them','A few','One','Not yet'] },
+      { id:'q7',  n:7,  t:'Did you talk about a reflection with someone else (wife, friend, another man from the retreat)?', type:'one', o:['Yes, often','Once or twice','No'] },
+      { id:'q8',  n:8,  t:'Length and pace', type:'group', subs:[
+          { id:'q8a', t:'The length of each reflection was:', o:['Too short','About right','Too long'] },
+          { id:'q8b', t:'Weekly was:', o:['Just right','Too often','Not often enough'] } ] },
+      { id:'q9',  n:9,  t:'What was one thing that changed or stuck with you?', type:'text' },
+      { id:'q10', n:10, t:'What would you change about the reflections?', type:'text' }
+    ]},
+    { title: 'Part 2: The next retreat, and what you\u2019re hungry for', qs: [
+      { id:'q11', n:11, t:'Would you come to the next retreat?', type:'one', o:['Yes, count me in','Probably','Maybe','No'] },
+      { id:'q12', n:12, t:'When works best for you?', type:'one', o:['Fall','Advent','Lent','Spring','Summer','No preference'] },
+      { id:'q13', n:13, t:'What makes it hard to come to a retreat?', hint:'Pick any.', type:'many', o:['Dates or season','Length','Cost','Distance','Family or childcare','Work schedule','Nothing, I\u2019m in'] },
+      { id:'q14', n:14, t:'What should the next retreat talk about?', hint:'Pick up to four.', type:'many', max:4, other:'Other', o:['Prayer and a daily rule of life','Scripture study','Confession and the Eucharist','Leading my family spiritually','Raising teens and young men','Marriage and intimacy','Purity and temptation','Work, calling and money','Suffering, grief and doubt','Brotherhood and accountability','Service and being a man for others','Saints and men of history','Other'] },
+      { id:'q15', n:15, t:'What did you hope to get from the retreat that you didn\u2019t?', type:'text' },
+      { id:'q16', n:16, t:'After the next retreat, what follow-up would help most?', hint:'Pick any.', type:'many', o:['Weekly email reflections like this series','A shorter series of 3\u20134 weeks','Short daily email','Podcast or audio','Small-group study guide','Monthly men\u2019s gathering','Online video call'] },
+      { id:'q17', n:17, t:'How often and how long should a follow-up run?', type:'one', o:['Weekly for 8 weeks','Weekly for 4 weeks','Every other week','Monthly','Around Advent and Lent'] },
+      { id:'q18', n:18, t:'Would you join a small group of men looking to dive deeper?', type:'one', o:['Yes, in person','No'] },
+      { id:'q19', n:19, t:'Would you invite another man to the next retreat?', type:'one', o:['Yes, I have someone in mind','Maybe','No'] },
+      { id:'q20', n:20, t:'What is the one question about your life as a man of faith you most want help with?', type:'text' },
+      { id:'q21', n:21, t:'Anything else you want us to know?', type:'text' }
+    ]},
+    { title: 'Part 3: Staying connected (optional)', qs: [
+      { id:'q22', n:22, t:'Your first name', hint:'Optional. Leave blank to stay anonymous.', type:'name' },
+      { id:'q23', n:23, t:'May we follow up with you personally about your answers?', type:'one', o:['Yes','No'], onlyWithName:true }
+    ]}
+  ];
+
+  var root = document.getElementById('questions');
+  var uid = 0;
+
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  function radioGroup(name, opts, other){
+    var frag = document.createDocumentFragment();
+    opts.forEach(function(o){
+      var id='o'+(++uid);
+      var lab = el('label','opt');
+      lab.innerHTML = '<input type="radio" name="'+name+'" value="'+esc(o)+'" id="'+id+'"><span>'+esc(o)+'</span>';
+      frag.appendChild(lab);
+    });
+    return frag;
+  }
+
+  function build(){
+    PARTS.forEach(function(p){
+      var sec = el('section','part');
+      sec.appendChild(el('h2',null,esc(p.title)));
+      sec.appendChild(el('div','rule'));
+      p.qs.forEach(function(q){
+        var box = el('div','q'); box.id = 'box-'+q.id;
+        var fs = el('fieldset');
+        var lg = el('legend',null, q.n+'. '+esc(q.t));
+        fs.appendChild(lg);
+        if(q.hint) fs.appendChild(el('span','hint',esc(q.hint)));
+        if(q.type==='one'){
+          fs.appendChild(radioGroup(q.id, q.o));
+        } else if(q.type==='many'){
+          q.o.forEach(function(o){
+            var lab = el('label','opt');
+            lab.innerHTML = '<input type="checkbox" name="'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span>';
+            fs.appendChild(lab);
+          });
+        } else if(q.type==='group'){
+          q.subs.forEach(function(s){
+            var sub = el('div','sub');
+            sub.appendChild(el('div','qt',esc(s.t)));
+            sub.appendChild(radioGroup(s.id, s.o));
+            fs.appendChild(sub);
+          });
+        } else if(q.type==='text'){
+          var ta = el('textarea'); ta.name=q.id; ta.maxLength=3000; ta.setAttribute('aria-label', q.t);
+          fs.appendChild(ta);
+        } else if(q.type==='name'){
+          var inp = el('input'); inp.type='text'; inp.name=q.id; inp.maxLength=100; inp.setAttribute('aria-label','Your first name');
+          fs.appendChild(inp);
+        }
+        if(q.other){
+          var ot = el('input','other-text'); ot.type='text'; ot.name=q.id+'_other'; ot.placeholder='Tell us more'; ot.maxLength=300;
+          fs.appendChild(ot);
+        }
+        box.appendChild(fs);
+        if(q.onlyWithName){ box.style.display='none'; }
+        sec.appendChild(box);
+      });
+      root.appendChild(sec);
+    });
+  }
+  build();
+
+  var form = document.getElementById('survey');
+  var status = document.getElementById('status');
+  var qById = {};
+  PARTS.forEach(function(p){ p.qs.forEach(function(q){ qById[q.id]=q; }); });
+
+  // Behaviors: limit selections, show "other" text, reveal follow-up question, progress bar
+  form.addEventListener('change', function(e){
+    var t = e.target;
+    var q = qById[t.name];
+    if(q && q.type==='many' && q.max){
+      var boxes = form.querySelectorAll('input[name="'+q.id+'"]');
+      var n = form.querySelectorAll('input[name="'+q.id+'"]:checked').length;
+      boxes.forEach(function(b){
+        var dis = (n>=q.max && !b.checked);
+        b.disabled = dis; b.parentNode.classList.toggle('disabled', dis);
+      });
+    }
+    if(q && q.other){
+      var ot = form.querySelector('input[name="'+q.id+'_other"]');
+      var otherOn = Array.prototype.some.call(form.querySelectorAll('input[name="'+q.id+'"]'), function(x){ return x.checked && x.value===q.other; });
+      ot.classList.toggle('show', otherOn);
+    }
+    updateProgress();
+  });
+  form.addEventListener('input', function(e){
+    if(e.target.name==='q22'){
+      form.querySelector('#box-q23').style.display = e.target.value.trim() ? '' : 'none';
+    }
+    updateProgress();
+  });
+
+  function updateProgress(){
+    var total = 0, done = 0;
+    PARTS.forEach(function(p){ p.qs.forEach(function(q){
+      if(q.id==='q22' || q.id==='q23') return;
+      total++;
+      if(answered(q)) done++;
+    }); });
+    document.getElementById('pbar').style.width = Math.round(100*done/total)+'%';
+  }
+  function answered(q){
+    if(q.type==='one'||q.type==='many') return !!form.querySelector('input[name="'+q.id+'"]:checked');
+    if(q.type==='group') return q.subs.some(function(s){ return !!form.querySelector('input[name="'+s.id+'"]:checked'); });
+    if(q.type==='text') return form.querySelector('textarea[name="'+q.id+'"]').value.trim()!=='';
+    return false;
+  }
+
+  function collect(){
+    var a = {};
+    PARTS.forEach(function(p){ p.qs.forEach(function(q){
+      if(q.id==='q22') return;
+      var rec = null;
+      if(q.type==='one'){
+        var c = form.querySelector('input[name="'+q.id+'"]:checked'); if(c) rec = c.value;
+      } else if(q.type==='many'){
+        var cs = Array.prototype.map.call(form.querySelectorAll('input[name="'+q.id+'"]:checked'), function(x){return x.value;});
+        if(cs.length) rec = cs;
+      } else if(q.type==='group'){
+        var g = {};
+        q.subs.forEach(function(s){ var c=form.querySelector('input[name="'+s.id+'"]:checked'); if(c) g[s.id]=c.value; });
+        if(Object.keys(g).length) rec = g;
+      } else if(q.type==='text'){
+        var v = form.querySelector('textarea[name="'+q.id+'"]').value.trim(); if(v) rec = v;
+      }
+      if(q.other){
+        var ov = form.querySelector('input[name="'+q.id+'_other"]').value.trim();
+        if(ov) a[q.id+'_other'] = ov;
+      }
+      if(rec!==null) a[q.id] = rec;
+    }); });
+    return a;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className='status'; status.textContent='';
+    if(form.querySelector('input[name="website"]').value) return; // bot trap
+    var name = form.querySelector('input[name="q22"]').value.trim();
+    var answers = collect();
+    if(name===''){ delete answers.q23; }
+    if(!Object.keys(answers).length && !name){
+      status.className='status err'; status.textContent='Please answer at least one question.'; return;
+    }
+    var body = {
+      survey: SURVEY_ID,
+      first_name: name || null,
+      follow_up_ok: (name && answers.q23) ? (answers.q23==='Yes') : null,
+      answers: answers
+    };
+    var btn = document.getElementById('send'); btn.disabled = true; status.textContent='Sending\u2026';
+    fetch(SUPABASE_URL+'/rest/v1/gap_survey_responses', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal' },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      document.getElementById('formArea').style.display='none';
+      document.getElementById('thanks').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }).catch(function(){
+      btn.disabled=false; status.className='status err';
+      status.textContent='Something went wrong, and your answers were not sent. Please try again in a moment.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
