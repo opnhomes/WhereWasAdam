@@ -128,7 +128,7 @@
       { id:'q21', n:20, t:'Anything else you want us to know?', type:'text' }
     ]},
     { title: 'Part 3: Staying connected (optional)', qs: [
-      { id:'q22', n:21, t:'Your first name', hint:'Optional. Leave blank to stay anonymous.', type:'name' },
+      { id:'q22', n:21, t:'Your full name', hint:'Optional. Leave blank to stay anonymous.', type:'name' },
       { id:'q23', n:22, t:'May we follow up with you personally about your answers?', type:'one', o:['Yes','No'], onlyWithName:true }
     ]}
   ];
@@ -180,7 +180,7 @@
           var ta = el('textarea'); ta.name=q.id; ta.maxLength=3000; ta.setAttribute('aria-label', q.t);
           fs.appendChild(ta);
         } else if(q.type==='name'){
-          var inp = el('input'); inp.type='text'; inp.name=q.id; inp.maxLength=100; inp.setAttribute('aria-label','Your first name');
+          var inp = el('input'); inp.type='text'; inp.name=q.id; inp.maxLength=100; inp.setAttribute('aria-label','Your full name');
           fs.appendChild(inp);
         }
         if(q.other){
